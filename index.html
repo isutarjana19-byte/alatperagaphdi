@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Media Interaktif - Kerukunan Umat Beragama | SMA N 1 Gianyar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #1e3a4d 0%, #0f2c38 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            font-family: 'Inter', 'Segoe UI', 'Poppins', system-ui, sans-serif;
+        }
+
+        /* Container utama rasio 16:9 */
+        .mockup-16x9 {
+            width: 1280px;
+            max-width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #FFFCF5;
+            border-radius: 2rem;
+            box-shadow: 0 30px 45px -20px rgba(0,0,0,0.5), 0 0 0 1px rgba(200,180,130,0.4) inset;
+            display: flex;
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        /* ========= BAGIAN KIRI (50%) ========= */
+        .panel-kiri {
+            flex: 1;
+            background: #FFFFFA;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            padding: 1.2rem 1.5rem;
+            scrollbar-width: thin;
+            border-right: 3px solid #E8DFC8;
+        }
+
+        /* Header identitas */
+        .identitas {
+            background: #F0EBDF;
+            padding: 0.6rem 1rem;
+            border-radius: 3rem;
+            margin-bottom: 1.2rem;
+            display: inline-block;
+            width: fit-content;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #5a3e1f;
+            letter-spacing: 0.3px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .identitas span {
+            color: #b45f1b;
+            background: #fff3e0;
+            padding: 0.2rem 0.7rem;
+            border-radius: 2rem;
+            margin-left: 6px;
+        }
+
+        /* Tujuan pembelajaran */
+        .tujuan-card {
+            background: linear-gradient(115deg, #EFF6F0 0%, #E2EDE4 100%);
+            padding: 1rem 1.3rem;
+            border-radius: 1.8rem;
+            margin-bottom: 1.5rem;
+            border-left: 8px solid #2c7a6e;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.03);
+        }
+        .tujuan-card h2 {
+            font-size: 1.25rem;
+            color: #1e5e54;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .tujuan-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .tujuan-card li {
+            margin-bottom: 8px;
+            display: flex;
+            gap: 10px;
+            font-size: 0.85rem;
+            color: #2d4a3e;
+        }
+        .tujuan-card li::before {
+            content: "🤝";
+            font-size: 0.9rem;
+        }
+
+        /* Uraian materi */
+        .materi-box {
+            background: #FEFAF2;
+            padding: 1rem 1.2rem;
+            border-radius: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #F3E5C7;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.02);
+        }
+        .materi-box h3 {
+            color: #c0641a;
+            border-left: 4px solid #c0641a;
+            padding-left: 12px;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+        .materi-box p {
+            font-size: 0.85rem;
+            line-height: 1.45;
+            color: #312e28;
+            text-align: justify;
+            margin-bottom: 10px;
+        }
+
+        /* area quiz */
+        .quiz-wrapper {
+            background: #FFFFFF;
+            border-radius: 1.8rem;
+            padding: 0.8rem 1rem 1.2rem;
+            border: 1px solid #f1e2c0;
+            margin-top: 4px;
+            margin-bottom: 0.5rem;
+        }
+        .quiz-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 2px dashed #eedbaa;
+            padding-bottom: 6px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        .quiz-title h3 {
+            color: #ac5a1a;
+            font-size: 1.2rem;
+        }
+        .soal-item {
+            background: #FEFCF7;
+            margin: 1rem 0;
+            padding: 10px 12px;
+            border-radius: 1.5rem;
+            transition: all 0.1s;
+            border: 1px solid #f7efde;
+        }
+        .soal-teks {
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+            color: #3a2c1c;
+        }
+        .opsi-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 8px;
+            margin: 6px 0 4px;
+        }
+        .opsi-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #FCF5E8;
+            padding: 5px 10px;
+            border-radius: 40px;
+            font-size: 0.78rem;
+            cursor: pointer;
+            transition: 0.1s;
+            border: 1px solid #eedbba;
+        }
+        .opsi-label:hover {
+            background: #fff0de;
+        }
+        input[type="radio"] {
+            accent-color: #c06925;
+            width: 15px;
+            height: 15px;
+        }
+        .feedback-soal {
+            font-size: 0.7rem;
+            margin-top: 6px;
+            padding-left: 6px;
+        }
+        .benar-feedback {
+            color: #2a7642;
+            font-weight: 500;
+        }
+        .salah-feedback {
+            color: #c0392b;
+        }
+        .btn-cek {
+            background: #b4621a;
+            border: none;
+            padding: 10px 0;
+            border-radius: 60px;
+            font-weight: bold;
+            color: white;
+            width: 100%;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+        }
+        .btn-cek:hover {
+            background: #914b12;
+            transform: scale(0.98);
+        }
+        .skor-area {
+            margin-top: 12px;
+            background: #f3e9d8;
+            border-radius: 40px;
+            padding: 8px;
+            text-align: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #4a3a24;
+        }
+
+        /* ========= BAGIAN KANAN (50%) ========= */
+        .panel-kanan {
+            flex: 1;
+            background: #0a1015;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .ar-badge {
+            position: absolute;
+            top: 16px;
+            left: 20px;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(8px);
+            padding: 6px 14px;
+            border-radius: 40px;
+            color: #ffefc0;
+            font-size: 0.7rem;
+            font-weight: 500;
+            z-index: 12;
+            font-family: monospace;
+            letter-spacing: 0.5px;
+            pointer-events: none;
+        }
+        .ar-badge i {
+            font-style: normal;
+            background: #2c9b7a;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 30px;
+            margin-left: 8px;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: #050a0f;
+        }
+
+        /* scrollbar kiri */
+        .panel-kiri::-webkit-scrollbar {
+            width: 5px;
+        }
+        .panel-kiri::-webkit-scrollbar-track {
+            background: #eedbc0;
+            border-radius: 10px;
+        }
+        .panel-kiri::-webkit-scrollbar-thumb {
+            background: #bb7b3a;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 780px) {
+            .mockup-16x9 {
+                flex-direction: column;
+                aspect-ratio: auto;
+                height: auto;
+            }
+            .panel-kiri, .panel-kanan {
+                flex: auto;
+                height: 480px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="mockup-16x9">
+    <!-- SISI KIRI : Tujuan, Materi, 10 Soal PG 5 opsi (Kerukunan Umat Beragama) -->
+    <div class="panel-kiri">
+        <div class="identitas">
+            🧑‍🏫 Penyusun: <span>I Nyoman Sutarjana, S.Pd.</span> | SMAN 1 Gianyar | Fase F - Kelas XI
+        </div>
+
+        <!-- Tujuan pembelajaran - Kerukunan Umat Beragama -->
+        <div class="tujuan-card">
+            <h2>🕊️ Tujuan Pembelajaran</h2>
+            <ul>
+                <li>Memahami konsep dan pentingnya kerukunan umat beragama dalam kehidupan berbangsa dan bernegara.</li>
+                <li>Menganalisis faktor-faktor pendorong dan penghambat kerukunan antar umat beragama di Indonesia.</li>
+                <li>Menjelaskan nilai-nilai Tri Kerukunan Umat Beragama (internal, antarumat, dan dengan pemerintah).</li>
+                <li>Mengembangkan sikap toleransi, menghormati perbedaan, dan menyelesaikan konflik secara damai.</li>
+            </ul>
+        </div>
+
+        <!-- Uraian materi singkat Kerukunan Umat Beragama -->
+        <div class="materi-box">
+            <h3>📖 Memahami Kerukunan Umat Beragama</h3>
+            <p>Indonesia dikenal sebagai masyarakat majemuk dengan beragam agama dan kepercayaan. Kerukunan umat beragama menjadi fondasi utama persatuan bangsa. Konsep "Tri Kerukunan Umat Beragama" yang digagas oleh Menteri Agama Alamsjah Ratu Perwiranegara meliputi: (1) Kerukunan intern umat seagama, (2) Kerukunan antar umat beragama, dan (3) Kerukunan antara umat beragama dengan pemerintah. Prinsip ini menekankan sikap saling menghormati, toleransi aktif, serta kerja sama untuk kepentingan bersama tanpa mencampuri keyakinan masing-masing. Dalam bingkai Pancasila dan Bhinneka Tunggal Ika, setiap warga negara memiliki hak beribadah dan berkontribusi pada perdamaian.</p>
+            <p>Untuk kelas XI fase F, siswa diharapkan mampu mengaktualisasikan sikap toleransi dan menjadi agen perdamaian di lingkungan sekitar.</p>
+        </div>
+
+        <!-- 10 Soal Evaluasi (pilihan ganda, 5 opsi, 1 benar) tentang Kerukunan Umat Beragama -->
+        <div class="quiz-wrapper">
+            <div class="quiz-title">
+                <h3>📝 Evaluasi Pilihan Ganda</h3>
+                <span style="font-size:0.65rem; background:#efe2cc; padding:2px 12px; border-radius:20px;">5 opsi - 1 jawaban benar</span>
+            </div>
+            <div id="daftarSoal"></div>
+            <button class="btn-cek" id="tombolCek">✔️ Periksa Jawaban & Skor</button>
+            <div id="areaSkor" class="skor-area">✨ Klik periksa untuk melihat hasil ✨</div>
+        </div>
+    </div>
+
+    <!-- SISI KANAN : FULL SIMULASI TRI KERUKUNAN 3D/AR (Embed Assemblr) -->
+    <div class="panel-kanan">
+        <div class="ar-badge">
+            🧩 SIMULASI TRI KERUKUNAN UMAT BERAGAMA | <i>3D & AR</i>
+        </div>
+        <!-- 
+            ============================================================
+            AREA EMBED ASSEMBLR EDU 
+            Link yang diberikan: https://asblr.com/5FCmbP
+            Digunakan untuk menampilkan simulasi 3D/AR Tri Kerukunan
+            Silakan ganti src iframe jika diperlukan.
+        ============================================================= -->
+        <iframe 
+            src="https://asblr.com/5FCmbP?embed=1" 
+            title="Assemblr EDU - Simulasi Tri Kerukunan Umat Beragama 3D/AR"
+            allow="camera; microphone; fullscreen; xr-spatial-tracking; gyroscope; accelerometer"
+            allowfullscreen>
+        </iframe>
+    </div>
+</div>
+
+<script>
+    // ---------- BANK SOAL : 10 soal PG (5 opsi) tentang KERUKUNAN UMAT BERAGAMA ----------
+    const bankSoal = [
+        { teks: "Apa yang dimaksud dengan kerukunan umat beragama dalam konteks Indonesia?", opsi: ["Semua agama harus disatukan menjadi satu", "Saling menghormati dan bekerja sama tanpa memaksakan keyakinan", "Hanya toleransi antar pemeluk agama mayoritas", "Menghilangkan simbol-simbol keagamaan", "Membatasi kegiatan keagamaan"], benar: 1 },
+        { teks: "Konsep 'Tri Kerukunan Umat Beragama' pertama kali digagas oleh...", opsi: ["Soekarno", "M. Natsir", "Alamsjah Ratu Perwiranegara", "Abdurrahman Wahid", "Joko Widodo"], benar: 2 },
+        { teks: "Berikut ini yang termasuk ruang lingkup kerukunan intern umat beragama adalah...", opsi: ["Kerukunan antara pemeluk agama Islam dan Kristen", "Kerukunan antar sesama pemeluk agama Islam", "Kerukunan antara umat beragama dengan pemerintah", "Kerukunan antar pemeluk agama Hindu dan Budha", "Kerukunan antara negara dengan tokoh agama"], benar: 1 },
+        { teks: "Sikap yang paling tepat dalam menjaga kerukunan antar umat beragama di sekolah adalah...", opsi: ["Mengajak teman untuk pindah agama", "Menghormati teman yang sedang beribadah sesuai agamanya", "Mengejek ritual keagamaan teman", "Membuat kelompok eksklusif berdasarkan agama", "Melarang kegiatan keagamaan di sekolah"], benar: 1 },
+        { teks: "Pemerintah Indonesia telah menetapkan panduan kerukunan umat beragama melalui...", opsi: ["UU No. 20 Tahun 2003 tentang Sisdiknas", "Peraturan Bersama Menteri Agama dan Menteri Dalam Negeri No. 9 & 8 Tahun 2006", "Keputusan Presiden No. 1 Tahun 1965", "Instruksi Presiden No. 14 Tahun 1967", "Tap MPR No. XXV/1966"], benar: 1 },
+        { teks: "Prinsip Bhinneka Tunggal Ika sangat relevan dengan kerukunan umat beragama karena...", opsi: ["Mengharuskan semua agama sama persis", "Mengakui keberagaman namun tetap bersatu", "Menolak perbedaan keyakinan", "Hanya mengakui satu agama resmi", "Menghapus hari raya keagamaan"], benar: 1 },
+        { teks: "Salah satu bentuk nyata kerukunan antar umat beragama dalam kehidupan sehari-hari adalah...", opsi: ["Mengunjungi dan memberi ucapan selamat hari raya keagamaan lain", "Menolak bertetangga dengan yang berbeda agama", "Memaksakan pendapat saat diskusi keagamaan", "Menghina kitab suci agama lain", "Membakar tempat ibadah"], benar: 0 },
+        { teks: "Kementerian yang bertanggung jawab langsung dalam pembinaan kerukunan umat beragama adalah...", opsi: ["Kementerian Pendidikan", "Kementerian Agama", "Kementerian Sosial", "Kementerian Hukum dan HAM", "Kementerian Koordinator Politik"], benar: 1 },
+        { teks: "Nilai utama yang terkandung dalam kerukunan umat beragama berdasarkan sila pertama Pancasila adalah...", opsi: ["Kebebasan mutlak tanpa batas", "Ketuhanan Yang Maha Esa dan toleransi beragama", "Keseragaman ibadah", "Penghapusan agama minoritas", "Pemaksaan keyakinan tertentu"], benar: 1 },
+        { teks: "Sebagai generasi muda, upaya yang dapat dilakukan untuk mempromosikan kerukunan umat beragama adalah...", opsi: ["Membuat konten provokatif di media sosial", "Mengikuti dialog dan kegiatan lintas iman", "Menghindari pergaulan dengan beda agama", "Mendukung kelompok radikal", "Membiarkan konflik terjadi tanpa tindakan"], benar: 1 }
+    ];
+
+    // menyimpan jawaban user (null = belum dijawab)
+    let jawabanUser = new Array(bankSoal.length).fill(null);
+    const containerSoal = document.getElementById("daftarSoal");
+    const abjadHuruf = ["A", "B", "C", "D", "E"];
+
+    // render semua soal ke DOM
+    function renderSemuaSoal() {
+        containerSoal.innerHTML = "";
+        bankSoal.forEach((soal, idx) => {
+            const soalDiv = document.createElement("div");
+            soalDiv.className = "soal-item";
+            soalDiv.setAttribute("data-index", idx);
+            
+            const teksSoal = document.createElement("div");
+            teksSoal.className = "soal-teks";
+            teksSoal.innerText = `${idx+1}. ${soal.teks}`;
+            soalDiv.appendChild(teksSoal);
+            
+            const opsiContainer = document.createElement("div");
+            opsiContainer.className = "opsi-group";
+            
+            soal.opsi.forEach((opt, optIdx) => {
+                const label = document.createElement("label");
+                label.className = "opsi-label";
+                const radio = document.createElement("input");
+                radio.type = "radio";
+                radio.name = `q${idx}`;
+                radio.value = optIdx;
+                if (jawabanUser[idx] === optIdx) radio.checked = true;
+                radio.addEventListener("change", (e) => {
+                    jawabanUser[idx] = parseInt(e.target.value);
+                    // hapus feedback lama jika ada, biar fresh saat cek ulang
+                    const existingFb = soalDiv.querySelector(".feedback-soal");
+                    if (existingFb) existingFb.remove();
+                    const newFb = document.createElement("div");
+                    newFb.className = "feedback-soal";
+                    newFb.id = `fb-${idx}`;
+                    newFb.innerHTML = "⏳ Jawaban terekam, klik periksa untuk validasi.";
+                    newFb.style.color = "#a5652a";
+                    const oldFb = soalDiv.querySelector(`#fb-${idx}`);
+                    if(oldFb) oldFb.remove();
+                    soalDiv.appendChild(newFb);
+                });
+                const spanText = document.createElement("span");
+                spanText.innerText = `${abjadHuruf[optIdx]}. ${opt}`;
+                label.appendChild(radio);
+                label.appendChild(spanText);
+                opsiContainer.appendChild(label);
+            });
+            soalDiv.appendChild(opsiContainer);
+            
+            // feedback placeholder
+            const feedbackDiv = document.createElement("div");
+            feedbackDiv.className = "feedback-soal";
+            feedbackDiv.id = `fb-${idx}`;
+            soalDiv.appendChild(feedbackDiv);
+            containerSoal.appendChild(soalDiv);
+        });
+    }
+
+    // fungsi memeriksa semua jawaban dan menampilkan skor + feedback per soal
+    function periksaJawaban() {
+        let benarCount = 0;
+        for (let i = 0; i < bankSoal.length; i++) {
+            const userChoice = jawabanUser[i];
+            const isCorrect = (userChoice !== null && userChoice === bankSoal[i].benar);
+            if (isCorrect) benarCount++;
+            const feedbackEl = document.getElementById(`fb-${i}`);
+            if (feedbackEl) {
+                if (userChoice === null) {
+                    feedbackEl.innerHTML = "❓ Belum dipilih. Pilih salah satu opsi.";
+                    feedbackEl.style.color = "#b6571a";
+                    feedbackEl.classList.remove("benar-feedback", "salah-feedback");
+                } else if (isCorrect) {
+                    feedbackEl.innerHTML = "✅ Jawaban Benar! 👍";
+                    feedbackEl.className = "feedback-soal benar-feedback";
+                } else {
+                    const jawabanBenar = bankSoal[i].opsi[bankSoal[i].benar];
+                    const hurufBenar = abjadHuruf[bankSoal[i].benar];
+                    feedbackEl.innerHTML = `❌ Kurang tepat. Jawaban yang benar: ${hurufBenar}. ${jawabanBenar}`;
+                    feedbackEl.className = "feedback-soal salah-feedback";
+                }
+            }
+        }
+        const total = bankSoal.length;
+        const skorPersen = Math.round((benarCount / total) * 100);
+        const skorDiv = document.getElementById("areaSkor");
+        skorDiv.innerHTML = `🏆 Skor Anda : ${benarCount} / ${total} (${skorPersen} poin) — ${skorPersen >= 75 ? 'Selamat! Pemahaman kerukunan sangat baik.' : 'Ayo pelajari lagi materi kerukunan umat beragama agar lebih toleran!'}`;
+        // animasi ringan
+        skorDiv.style.transform = "scale(1.02)";
+        setTimeout(() => { if(skorDiv) skorDiv.style.transform = ""; }, 300);
+    }
+
+    // inisialisasi awal
+    renderSemuaSoal();
+    const btnCek = document.getElementById("tombolCek");
+    btnCek.addEventListener("click", periksaJawaban);
+    
+    console.log("Media interaktif Kerukunan Umat Beragama | I Nyoman Sutarjana - SMAN 1 Gianyar | rasio 16:9 | Embed Assemblr aktif");
+</script>
+</body>
+</html>
